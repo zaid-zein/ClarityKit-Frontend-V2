@@ -1,0 +1,29 @@
+{
+  "developers": [
+    {
+      "name": "Wael Moussa",
+      "title": "Project Manager",
+      "linkedin": "https://www.linkedin.com/in/waelmoussawm/"
+    },
+    {
+      "name": "Zeid Zein Alabdeen",
+      "title": "Artificial Intelligence Engineer",
+      "linkedin": "https://www.linkedin.com/in/zeid-zein/"
+    },
+    {
+      "name": "Mustafa Al-Salhi",
+      "title": "Frontend Developer",
+      "linkedin": "https://www.linkedin.com/in/mustafa-al-salhi/"
+    },
+    {
+      "name": "Osama Yousef",
+      "title": "Backend Developer",
+      "linkedin": "https://www.linkedin.com/in/osamayousefabuoura/"
+    },
+    {
+      "name": "Mohammad Shehadeh",
+      "title": "Frontend Developer",
+      "linkedin": "https://www.linkedin.com/in/mohammadshhadeh/"
+    }
+  ]
+}

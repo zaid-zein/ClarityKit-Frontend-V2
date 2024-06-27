@@ -1,0 +1,54 @@
+import Image from 'next/image';
+
+import { Icons } from '@/components/icons';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import data from '@/data/about.json';
+
+# ClarityKit: Comprehensive Image Enhancement
+
+ClarityKit is an image preprocessing suite designed for effortlessly enhancing, refining, and transforming your photos.
+Featuring a comprehensive toolbox for angle correction, cropping, background removal, noise reduction, quality improvement,
+and color enhancement, ClarityKit empowers creatives to efficiently elevate their images to professional standards.
+
+<Image src="/content/image-upload.png" className="w-full" width={991} height={567} alt="Image Enhancement" />
+
+## Features
+
+- Precisely designed features for significant image preprocessing improvements.
+- Comprehensive suite including:
+  - Image angle correction
+  - Image cropping
+  - Image flipping (horizontal and vertical)
+  - Image magnification
+  - Background removal
+  - Image noise reduction
+  - Image quality enhancement
+  - Image Coloring
+  - Multi-format support
+
+## Developers
+
+<div className="not-prose grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+  {data.developers.map((item, index) => (
+    <Card key={index}>
+      <CardHeader>
+        <CardTitle>{item.name}</CardTitle>
+        <CardDescription>{item.title}</CardDescription>
+      </CardHeader>
+      <CardContent>
+        <a
+          href={item.linkedin}
+          className="inline-block text-blue-600 hover:text-blue-800"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <Icons.linkedin strokeWidth={1} />
+        </a>
+      </CardContent>
+    </Card>
+  ))}
+</div>
+
+## Contact
+
+For any inquiries or support, please contact Project Manager Wael Moussa at [wael.moussa.wm@gmail.com](mailto:wael.moussa.wm@gmail.com)

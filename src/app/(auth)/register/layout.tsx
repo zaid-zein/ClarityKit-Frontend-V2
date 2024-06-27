@@ -1,0 +1,11 @@
+import React from 'react';
+
+import { VerifyAccountProvider } from '@/providers/verify-account-provider';
+
+export default function RegisterLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return <VerifyAccountProvider>{children}</VerifyAccountProvider>;
+}
