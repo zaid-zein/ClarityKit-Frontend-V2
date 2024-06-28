@@ -1,5 +1,6 @@
-import Link from 'next/link';
 import React from 'react';
+
+import { Link } from '@/components/link';
 
 export const Logo = () => {
   return (

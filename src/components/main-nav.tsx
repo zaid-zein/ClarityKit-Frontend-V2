@@ -1,7 +1,7 @@
-import Link from 'next/link';
 import React from 'react';
 
 import { Icons } from '@/components/icons';
+import { Link } from '@/components/link';
 import {
   DropdownMenu,
   DropdownMenuContent,

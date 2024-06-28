@@ -3,8 +3,6 @@
 import type { PropsWithChildren } from 'react';
 import React, { createContext, useContext, useState } from 'react';
 
-// import { useConfirmNavigationAway } from '@/hooks/useConfirmNavigationAway';
-
 type StageKey = 1 | 2 | 3 | 4 | 5 | 6 | 7;
 
 export const MAX_STAGE = 7;
@@ -52,8 +50,6 @@ export const PreprocessingProvider = ({ children }: PropsWithChildren) => {
     imageType: '',
     isPending: false,
   });
-
-  //   useConfirmNavigationAway();
 
   const forward = () => {
     setPreprocessingInfo((prev) => ({

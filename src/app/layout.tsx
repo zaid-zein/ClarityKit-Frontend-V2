@@ -2,6 +2,7 @@ import { GeistSans } from 'geist/font/sans';
 import type { Metadata } from 'next';
 import React from 'react';
 
+import { NavigationBlockerProvider } from '@/components/navigation-block';
 import { Toaster } from '@/components/ui/toaster';
 import { cn } from '@/utils/cn';
 
@@ -28,10 +29,12 @@ export default function RootLayout({
         <meta name="theme-color" content="#ffffff" />
       </head>
       <body className="min-h-dvh bg-black" suppressHydrationWarning>
-        <main className="min-h-[calc(100%-62px)]">
-          {children}
-          <Toaster />
-        </main>
+        <NavigationBlockerProvider>
+          <main className="min-h-[calc(100%-62px)]">
+            {children}
+            <Toaster />
+          </main>
+        </NavigationBlockerProvider>
       </body>
     </html>
   );

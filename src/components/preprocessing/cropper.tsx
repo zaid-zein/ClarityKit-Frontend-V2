@@ -14,7 +14,6 @@ export const Cropper = () => {
       initialAspectRatio={1}
       minContainerHeight={504}
       movable
-      viewMode={1}
       ref={cropperRef}
       responsive
       src={originalImage}

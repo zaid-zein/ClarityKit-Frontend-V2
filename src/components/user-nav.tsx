@@ -1,6 +1,5 @@
-import Link from 'next/link';
-
 import { Icons } from '@/components/icons';
+import { Link } from '@/components/link';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import {

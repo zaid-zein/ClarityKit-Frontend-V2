@@ -7,6 +7,8 @@ import { type ReactCropperElement } from 'react-cropper';
 interface CropperData {
   name?: string;
   type?: string;
+  width?: number;
+  height?: number;
   originalImage?: string;
   previewImage?: string;
   finalImage?: string;
@@ -62,10 +64,14 @@ export const CropperProvider = ({ children }: PropsWithChildren) => {
       image.src = reader.result as string;
 
       image.onload = () => {
+        const { width, height } = image;
+
         setCropperData((prev) => ({
           ...prev,
           name,
           type,
+          width,
+          height,
           originalImage: image.src,
         }));
       };
@@ -142,10 +148,13 @@ export const CropperProvider = ({ children }: PropsWithChildren) => {
 
     const canvas = cropper.getCroppedCanvas();
     const finalImage = canvas.toDataURL();
+    const { width, height } = cropper.getData();
 
     setCropperData((prev) => ({
       ...prev,
       finalImage,
+      width,
+      height,
     }));
 
     cropper.destroy();

@@ -1,11 +1,11 @@
 import React from 'react';
 
-import { ResetPasswordProvider } from '@/providers/reset-password-provider';
+import { VerifyAccountProvider } from '@/providers/verify-account-provider';
 
 export default function ForgetPasswordLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  return <ResetPasswordProvider>{children}</ResetPasswordProvider>;
+  return <VerifyAccountProvider>{children}</VerifyAccountProvider>;
 }

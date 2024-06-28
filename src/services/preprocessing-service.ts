@@ -1,5 +1,5 @@
 import { USER_COOKIE_KEY } from '@/constants/auth';
-import { ENHANCE_PHOTO, FACE_EXTRACTION, PHOTO_COLORIZER, REMOVE_BACKGROUND } from '@/constants/urls';
+import { BLUR_IMAGE, ENHANCE_PHOTO, FACE_EXTRACTION, PHOTO_COLORIZER, REMOVE_BACKGROUND } from '@/constants/urls';
 import { getClientCookie } from '@/utils/cookies';
 import { serializeResponseMessage } from '@/utils/services';
 
@@ -137,6 +137,47 @@ export const removeBackground = async (image: File, name: string, type: string) 
     }
 
     const res = await fetch(REMOVE_BACKGROUND, {
+      method: 'POST',
+      headers: {
+        authorization: `bearer ${token}`,
+      },
+      body: formData,
+    });
+
+    if (!res.ok) {
+      throw new Error();
+    }
+
+    const blob = await res.blob();
+    const imageUrl = URL.createObjectURL(blob);
+
+    return {
+      success: true,
+      data: imageUrl,
+    };
+  } catch (error) {
+    return {
+      success: false,
+      message: serializeResponseMessage(),
+    };
+  }
+};
+
+export const blurImage = async (image: File, mask: File, name: string, type: string) => {
+  try {
+    const formData = new FormData();
+    formData.append('source_image', image);
+    formData.append('mask_image', mask);
+    formData.append('name', name);
+    formData.append('type', type);
+
+    const token = getClientCookie(document.cookie, USER_COOKIE_KEY);
+
+    if (!token) {
+      throw new Error('Invalid or expired token');
+    }
+
+    const res = await fetch(BLUR_IMAGE, {
       method: 'POST',
       headers: {
         authorization: `bearer ${token}`,

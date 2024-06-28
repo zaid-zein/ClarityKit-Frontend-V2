@@ -19,7 +19,7 @@ export const Dropzone = () => {
     >
       {({ getRootProps, getInputProps }) => (
         <div
-          className="mx-auto flex aspect-video max-w-4xl cursor-pointer items-center justify-center border-2 border-dashed p-4 text-center outline-offset-4"
+          className="mx-auto flex aspect-video max-w-5xl cursor-pointer items-center justify-center border-2 border-dashed p-4 text-center outline-offset-4"
           {...getRootProps()}
         >
           <input {...getInputProps()} />

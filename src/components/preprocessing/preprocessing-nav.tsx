@@ -5,7 +5,7 @@ import React from 'react';
 import { Icons } from '@/components/icons';
 import { Button } from '@/components/ui/button';
 import { useCropper } from '@/providers/cropper-provider';
-import { MAX_STAGE, usePreprocessing } from '@/providers/preprocessing-provider';
+import { MAX_STAGE, MIN_STAGE, usePreprocessing } from '@/providers/preprocessing-provider';
 import { promptSaveAs } from '@/utils/preprocessing';
 
 export const PreprocessingNav = () => {
@@ -13,6 +13,13 @@ export const PreprocessingNav = () => {
   const { forward, activeStage, reset, update, postprocessImage, preprocessImage } = usePreprocessing();
 
   if (!originalImage) return null;
+
+  const firstStage = activeStage === MIN_STAGE;
+  const notFinalStage = activeStage !== MAX_STAGE;
+  const finalStage = activeStage === MAX_STAGE;
+  const editImageConfirmed = finalImage && firstStage;
+  const postprocessingConfirmed = postprocessImage && notFinalStage;
+  const enableNextButton = editImageConfirmed || postprocessingConfirmed;
 
   return (
     <div className="mb-6 flex flex-wrap justify-end gap-3">
@@ -35,7 +42,7 @@ export const PreprocessingNav = () => {
         </Button>
       )}
 
-      {activeStage === MAX_STAGE && (
+      {finalStage && (
         <Button
           variant="outline"
           onClick={() => promptSaveAs(postprocessImage || preprocessImage, name)}
@@ -46,7 +53,7 @@ export const PreprocessingNav = () => {
         </Button>
       )}
 
-      {activeStage !== MAX_STAGE && (
+      {notFinalStage && (
         <Button
           variant="outline"
           onClick={() => {
@@ -65,7 +72,7 @@ export const PreprocessingNav = () => {
         </Button>
       )}
 
-      {finalImage && postprocessImage && activeStage !== MAX_STAGE && (
+      {enableNextButton && (
         <Button
           variant="outline"
           onClick={() => {

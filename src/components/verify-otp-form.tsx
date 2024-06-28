@@ -51,7 +51,7 @@ export function VerifyOTPForm() {
   return (
     <Card className="mx-auto max-w-md">
       <CardHeader>
-        <CardTitle className="text-2xl">Verify you email</CardTitle>
+        <CardTitle className="text-2xl">Verify your email</CardTitle>
       </CardHeader>
       <CardContent>
         <Form {...form}>

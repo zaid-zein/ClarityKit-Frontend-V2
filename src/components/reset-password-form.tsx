@@ -11,7 +11,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { useToast } from '@/components/ui/use-toast';
-import { useResetPassword } from '@/providers/reset-password-provider';
+import { useVerifyAccount } from '@/providers/verify-account-provider';
 import * as userService from '@/services/user-service';
 
 const formSchema = z
@@ -33,7 +33,7 @@ type FormValues = z.infer<typeof formSchema>;
 
 export function ResetPasswordForm() {
   const router = useRouter();
-  const { token, otp } = useResetPassword();
+  const { token, otp } = useVerifyAccount();
   const { toast } = useToast();
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),

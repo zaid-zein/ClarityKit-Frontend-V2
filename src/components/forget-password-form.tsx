@@ -8,7 +8,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { useToast } from '@/components/ui/use-toast';
-import { useResetPassword } from '@/providers/reset-password-provider';
+import { useVerifyAccount } from '@/providers/verify-account-provider';
 import * as userService from '@/services/user-service';
 
 const formSchema = z.object({
@@ -21,7 +21,7 @@ type FormValues = z.infer<typeof formSchema>;
 
 export function ForgetPassword() {
   const { toast } = useToast();
-  const { updateUserInfo } = useResetPassword();
+  const { updateVerifyAccountInfo } = useVerifyAccount();
 
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
@@ -36,7 +36,7 @@ export function ForgetPassword() {
     const results = await userService.forgetPassword(values.email);
 
     if (results.success) {
-      updateUserInfo?.({ email: values.email });
+      updateVerifyAccountInfo?.({ email: values.email });
       toast({
         title: 'OTP Sent Successfully',
         description: results.message,

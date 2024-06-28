@@ -1,0 +1,52 @@
+'use client';
+
+import type { Dispatch, SetStateAction } from 'react';
+import { createContext, useContext, useEffect, useState } from 'react';
+
+const NavigationBlockerContext = createContext<[isBlocked: boolean, setBlocked: Dispatch<SetStateAction<boolean>>]>([
+  false,
+  () => {},
+]);
+
+export function NavigationBlockerProvider({ children }: { children: React.ReactNode }) {
+  // [isBlocked, setBlocked]
+  const state = useState(false);
+  return <NavigationBlockerContext.Provider value={state}>{children}</NavigationBlockerContext.Provider>;
+}
+
+export function useIsBlocked() {
+  const [isBlocked] = useContext(NavigationBlockerContext);
+  return isBlocked;
+}
+
+export function Blocker() {
+  const [isBlocked, setBlocked] = useContext(NavigationBlockerContext);
+  useEffect(() => {
+    setBlocked(true);
+
+    return () => {
+      setBlocked(false);
+    };
+  }, [isBlocked, setBlocked]);
+
+  return null;
+}
+
+export function BlockBrowserNavigation() {
+  const isBlocked = useIsBlocked();
+
+  useEffect(() => {
+    if (isBlocked) {
+      const showModal = (event: BeforeUnloadEvent) => {
+        event.preventDefault();
+      };
+
+      window.addEventListener('beforeunload', showModal);
+      return () => {
+        window.removeEventListener('beforeunload', showModal);
+      };
+    }
+  }, [isBlocked]);
+
+  return null;
+}

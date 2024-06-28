@@ -40,10 +40,8 @@ export const CompareImage = ({ src }: ComponentProps<'img'>) => {
     <div className="relative h-full min-h-[400px] w-full">
       <div className="bg-stripes-gray absolute inset-0 opacity-50"></div>
       <div
-        className="relative h-full w-full bg-auto bg-center bg-no-repeat"
-        style={{
-          backgroundImage: `url(${src})`,
-        }}
+        className="relative h-full w-full bg-contain bg-center bg-no-repeat"
+        style={{ backgroundImage: `url(${src})` }}
       />
     </div>
   );

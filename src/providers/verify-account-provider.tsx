@@ -5,6 +5,8 @@ import React, { createContext, useContext, useState } from 'react';
 
 interface VerifyAccountInfo {
   email?: string;
+  otp?: number;
+  token?: string;
 }
 
 interface VerifyAccountContextValue extends VerifyAccountInfo {
@@ -14,6 +16,7 @@ interface VerifyAccountContextValue extends VerifyAccountInfo {
 const verifyAccountDefaultValue: VerifyAccountContextValue = {
   updateVerifyAccountInfo: () => {},
   email: '',
+  token: '',
 };
 
 const VerifyAccountContext = createContext(verifyAccountDefaultValue);

@@ -3,10 +3,10 @@
 import { ForgetPassword } from '@/components/forget-password-form';
 import { ResetPasswordForm } from '@/components/reset-password-form';
 import { VerifyOTPForm } from '@/components/verify-otp-form';
-import { useResetPassword } from '@/providers/reset-password-provider';
+import { useVerifyAccount } from '@/providers/verify-account-provider';
 
 export default function ForgetPasswordPage() {
-  const { email, token } = useResetPassword();
+  const { email, token } = useVerifyAccount();
 
   if (token) {
     return <ResetPasswordForm />;

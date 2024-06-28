@@ -24,6 +24,7 @@ import {
   Diff,
   Eye,
   Move,
+  Brush,
   type LucideIcon,
 } from 'lucide-react';
 
@@ -53,4 +54,5 @@ export const Icons: Record<string, LucideIcon> = {
   compare: Diff,
   preview: Eye,
   move: Move,
+  draw: Brush,
 };
