@@ -1,5 +1,5 @@
 import { getServerCookie, refreshCookie } from '@/actions/cookies';
-import { LOGIN, REFRESH_TOKEN, SIGNUP, VERIFY_ACCOUNT, VERIFY_OTP } from '@/constants/urls';
+import { LOGIN, REFRESH_TOKEN, RESEND_VERIFY_OTP, SIGNUP, VERIFY_ACCOUNT, VERIFY_OTP } from '@/constants/urls';
 import { serializeResponseMessage } from '@/utils/services';
 
 export const login = async (email: string, password: string) => {
@@ -16,6 +16,14 @@ export const login = async (email: string, password: string) => {
     });
 
     const results = await res.json();
+
+    if (res.status === 401) {
+      return {
+        success: false,
+        status: 'pending',
+        message: serializeResponseMessage(results.detail),
+      };
+    }
 
     if (results.access_token) {
       return {
@@ -151,6 +159,40 @@ export const verifyAccount = async (token: string) => {
         success: true,
         message: serializeResponseMessage(results.detail),
         token: results.access_token,
+      };
+    }
+
+    return {
+      success: false,
+      message: serializeResponseMessage(results.detail),
+    };
+  } catch (error) {
+    return {
+      success: false,
+      message: serializeResponseMessage(),
+    };
+  }
+};
+
+export const resendVerifyOtp = async (email: string, password: string) => {
+  try {
+    const res = await fetch(RESEND_VERIFY_OTP, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        email,
+        password,
+      }),
+    });
+
+    const results = await res.json();
+
+    if (res.ok) {
+      return {
+        success: true,
+        message: serializeResponseMessage(results.detail),
       };
     }
 

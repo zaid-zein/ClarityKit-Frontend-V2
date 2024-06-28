@@ -12,6 +12,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { useToast } from '@/components/ui/use-toast';
+import { useVerifyAccount } from '@/providers/verify-account-provider';
 import * as authService from '@/services/auth-service';
 
 const formSchema = z.object({
@@ -26,6 +27,7 @@ const formSchema = z.object({
 type FormValues = z.infer<typeof formSchema>;
 
 export function LoginForm() {
+  const { updateVerifyAccountInfo } = useVerifyAccount();
   const { toast } = useToast();
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
@@ -47,6 +49,29 @@ export function LoginForm() {
       });
 
       createCookie(results.token, '/preprocessing');
+      return;
+    }
+
+    if (results.status === 'pending') {
+      const results = await authService.resendVerifyOtp(values.email, values.password);
+
+      if (results.success) {
+        toast({
+          title: 'OTP Sent Successfully',
+          description: results.message,
+        });
+
+        updateVerifyAccountInfo({ email: values.email, password: values.password });
+
+        return;
+      }
+
+      toast({
+        title: 'Something went wrong!',
+        description: results.message,
+        variant: 'destructive',
+      });
+
       return;
     }
 

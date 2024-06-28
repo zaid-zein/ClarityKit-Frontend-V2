@@ -7,6 +7,7 @@ interface VerifyAccountInfo {
   email?: string;
   otp?: number;
   token?: string;
+  password?: string;
 }
 
 interface VerifyAccountContextValue extends VerifyAccountInfo {
@@ -17,6 +18,7 @@ const verifyAccountDefaultValue: VerifyAccountContextValue = {
   updateVerifyAccountInfo: () => {},
   email: '',
   token: '',
+  password: '',
 };
 
 const VerifyAccountContext = createContext(verifyAccountDefaultValue);
@@ -24,9 +26,7 @@ const VerifyAccountContext = createContext(verifyAccountDefaultValue);
 export const useVerifyAccount = () => useContext(VerifyAccountContext);
 
 export const VerifyAccountProvider = ({ children }: PropsWithChildren) => {
-  const [verifyAccountInfo, setVerifyAccountInfo] = useState<VerifyAccountInfo>({
-    email: '',
-  });
+  const [verifyAccountInfo, setVerifyAccountInfo] = useState<VerifyAccountInfo>({});
 
   const updateVerifyAccountInfo = (data: VerifyAccountInfo) => {
     setVerifyAccountInfo((prev) => ({ ...prev, ...data }));
