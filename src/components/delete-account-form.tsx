@@ -77,7 +77,7 @@ export function DeleteAccountForm() {
               name="fullName"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Email</FormLabel>
+                  <FormLabel>Full Name</FormLabel>
                   <FormControl>
                     <Input placeholder="John doe" {...field} />
                   </FormControl>

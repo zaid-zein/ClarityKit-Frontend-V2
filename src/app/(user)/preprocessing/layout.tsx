@@ -21,7 +21,7 @@ export default function RootLayout({
             <PreprocessingNav />
             <EditorSteps />
           </div>
-          <section className="mx-auto max-w-[1440px] px-3 pb-8 md:px-6">{children}</section>
+          <section className="pb:px-6 mx-auto mb-8 max-w-[1440px] px-3">{children}</section>
         </BlurProvider>
       </PreprocessingProvider>
     </CropperProvider>

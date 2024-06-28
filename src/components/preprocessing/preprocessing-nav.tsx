@@ -16,18 +16,20 @@ export const PreprocessingNav = () => {
 
   const firstStage = activeStage === MIN_STAGE;
   const notFinalStage = activeStage !== MAX_STAGE;
-  const finalStage = activeStage === MAX_STAGE;
   const editImageConfirmed = finalImage && firstStage;
   const postprocessingConfirmed = postprocessImage && notFinalStage;
   const enableNextButton = editImageConfirmed || postprocessingConfirmed;
+  const downloadImage = postprocessImage || preprocessImage || finalImage;
 
   return (
     <div className="mb-6 flex flex-wrap justify-end gap-3">
       <Button
         variant="destructive"
         onClick={() => {
-          destroy();
-          reset();
+          if (window.confirm('Do you really want to delete?')) {
+            destroy();
+            reset();
+          }
         }}
         title="Remove"
       >
@@ -42,12 +44,8 @@ export const PreprocessingNav = () => {
         </Button>
       )}
 
-      {finalStage && (
-        <Button
-          variant="outline"
-          onClick={() => promptSaveAs(postprocessImage || preprocessImage, name)}
-          title="Download"
-        >
+      {downloadImage && (
+        <Button variant="outline" onClick={() => promptSaveAs(downloadImage, name)} title="Download">
           Download
           <Icons.download className="ml-2 size-6" />
         </Button>

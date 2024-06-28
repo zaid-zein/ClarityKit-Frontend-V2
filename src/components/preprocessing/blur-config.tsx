@@ -24,9 +24,9 @@ export const BlurConfig = () => {
         className="mt-5"
         onValueChange={(value) => updateStrokeWidth(value[0])}
         defaultValue={[strokeWidth]}
-        max={20}
-        min={1}
-        step={1}
+        max={30}
+        min={5}
+        step={2}
       />
     </div>
   );

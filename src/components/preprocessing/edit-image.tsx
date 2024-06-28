@@ -17,8 +17,10 @@ const EditImage = () => {
   if (originalImage && previewImage) {
     return (
       <>
-        <Cropper />
-        <CustomizeButtons />
+        <div className="relative">
+          <Cropper />
+          <CustomizeButtons />
+        </div>
         <BeforeAfterView beforeImage={originalImage} afterImage={previewImage} />
       </>
     );
@@ -26,10 +28,10 @@ const EditImage = () => {
 
   if (originalImage) {
     return (
-      <>
+      <div className="relative">
         <Cropper />
         <CustomizeButtons />
-      </>
+      </div>
     );
   }
 

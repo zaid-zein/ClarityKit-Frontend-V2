@@ -8,7 +8,7 @@ export default function LoginPage() {
   const { email, password } = useVerifyAccount();
 
   if (email && password) {
-    return <VerifyOTPForm />;
+    return <VerifyOTPForm variant="login" />;
   }
 
   return <LoginForm />;

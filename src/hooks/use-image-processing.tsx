@@ -1,3 +1,5 @@
+import { useToast } from '@/components/ui/use-toast';
+import { CUSTOM_ERROR_MESSAGE } from '@/constants/messages';
 import { usePreprocessing } from '@/providers/preprocessing-provider';
 import { convertUrlToFile } from '@/utils/preprocessing';
 
@@ -19,10 +21,11 @@ type ServiceMethod = (
 >;
 
 export const useImageProcessing = (serviceMethod: ServiceMethod) => {
+  const { toast } = useToast();
   const { preprocessImage, postprocessImage, imageName, imageType, update, isPending } = usePreprocessing();
 
   const processImageHandler = async () => {
-    if (isPending || postprocessImage) return;
+    if (isPending) return;
 
     update({ isPending: true });
 
@@ -44,6 +47,7 @@ export const useImageProcessing = (serviceMethod: ServiceMethod) => {
     } catch (error) {
       console.error('Something went wrong!', error);
       update({ isPending: false });
+      toast({ title: 'Something went wrong!', description: CUSTOM_ERROR_MESSAGE, variant: 'destructive' });
     }
   };
 

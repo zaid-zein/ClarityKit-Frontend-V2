@@ -37,7 +37,7 @@ export const CompareUpdated = ({ children }: PropsWithChildren) => {
 
 export const CompareImage = ({ src }: ComponentProps<'img'>) => {
   return (
-    <div className="relative h-full min-h-[400px] w-full">
+    <div className="relative h-full min-h-[550px] w-full">
       <div className="bg-stripes-gray absolute inset-0 opacity-50"></div>
       <div
         className="relative h-full w-full bg-contain bg-center bg-no-repeat"

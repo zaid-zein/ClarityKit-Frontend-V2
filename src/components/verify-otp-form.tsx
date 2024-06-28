@@ -18,8 +18,12 @@ const FormSchema = z.object({
   }),
 });
 
-export function VerifyOTPForm() {
-  const { email } = useVerifyAccount();
+interface VerifyOTPFormProps {
+  variant: string;
+}
+
+export function VerifyOTPForm({ variant }: VerifyOTPFormProps) {
+  const { email, updateVerifyAccountInfo } = useVerifyAccount();
   const form = useForm<z.infer<typeof FormSchema>>({
     resolver: zodResolver(FormSchema),
     defaultValues: {
@@ -33,13 +37,25 @@ export function VerifyOTPForm() {
     const otpResults = await authService.verifyOtp(email!, +values.otp);
 
     if (otpResults.success) {
-      toast({
-        title: 'Account verified successful',
-        description: 'You will be logged into your account.',
-      });
+      if (variant === 'forget-password') {
+        toast({
+          title: 'Account verified successful',
+          description: 'You will promoted to change your password.',
+        });
 
-      createCookie(otpResults.token, '/preprocessing');
-      return;
+        updateVerifyAccountInfo({ token: otpResults.token });
+        return;
+      }
+
+      if (variant === 'login' || variant === 'register') {
+        toast({
+          title: 'Account verified successful',
+          description: 'You will be logged into your account.',
+        });
+
+        createCookie(otpResults.token, '/preprocessing');
+        return;
+      }
     }
 
     toast({

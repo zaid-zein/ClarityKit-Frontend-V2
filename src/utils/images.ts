@@ -1,7 +1,7 @@
-export const enlargeAspect = (number: number) => {
-  if (number <= 300) {
-    return number * 2.5;
+export const enlargeAspect = (width: number, height: number) => {
+  if (width <= 480) {
+    return [width * 2.5, height * 2.5];
   }
 
-  return number;
+  return [width, height];
 };

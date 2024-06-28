@@ -66,10 +66,14 @@ export const PreprocessingProvider = ({ children }: PropsWithChildren) => {
   };
 
   const reset = () => {
-    setPreprocessingInfo((prev) => ({
-      ...prev,
+    setPreprocessingInfo({
+      preprocessImage: '',
+      postprocessImage: '',
+      imageName: '',
+      imageType: '',
+      isPending: false,
       activeStage: 1 as StageKey,
-    }));
+    });
   };
 
   const update = (data: PreprocessingInfo) => {

@@ -8,7 +8,7 @@ export default function RegisterPage() {
   const { email } = useVerifyAccount();
 
   if (email) {
-    return <VerifyOTPForm />;
+    return <VerifyOTPForm variant="register" />;
   }
 
   return <RegisterForm />;

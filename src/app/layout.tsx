@@ -19,7 +19,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html className={cn('dark h-full min-h-full antialiased', GeistSans.variable)} lang="en">
+    <html className={cn('dark h-full min-h-full scroll-smooth antialiased', GeistSans.variable)} lang="en">
       <head>
         <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
         <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
@@ -30,7 +30,7 @@ export default function RootLayout({
       </head>
       <body className="min-h-dvh bg-black" suppressHydrationWarning>
         <NavigationBlockerProvider>
-          <main className="min-h-[calc(100%-62px)]">
+          <main className="min-h-[calc(100%-62px)] pb-8">
             {children}
             <Toaster />
           </main>

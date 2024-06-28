@@ -140,6 +140,8 @@ export const CropperProvider = ({ children }: PropsWithChildren) => {
       ...prev,
       previewImage,
     }));
+
+    setTimeout(() => window.scrollTo(0, document.body.scrollHeight));
   };
 
   const confirm = () => {
@@ -153,8 +155,8 @@ export const CropperProvider = ({ children }: PropsWithChildren) => {
     setCropperData((prev) => ({
       ...prev,
       finalImage,
-      width,
-      height,
+      width: width || cropperData?.width,
+      height: height || cropperData?.height,
     }));
 
     cropper.destroy();

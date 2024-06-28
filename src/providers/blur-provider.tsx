@@ -18,7 +18,7 @@ const blurDefaultValue: BlurContextValue = {
   updateTool: () => {},
   exportDrawingImage: () => '',
   updateStrokeWidth: () => {},
-  strokeWidth: 5,
+  strokeWidth: 10,
 };
 
 const BlurContext = createContext(blurDefaultValue);
@@ -28,7 +28,7 @@ export const useBlur = () => useContext(BlurContext);
 export const BlurProvider = ({ children }: PropsWithChildren) => {
   const stageRef = useRef<any>(null);
   const [tool, setTool] = useState('pen');
-  const [strokeWidth, setStrokeWidth] = useState<number>(5);
+  const [strokeWidth, setStrokeWidth] = useState<number>(10);
 
   const updateTool = (value: string) => {
     setTool(value);

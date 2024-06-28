@@ -13,7 +13,7 @@ export default function ForgetPasswordPage() {
   }
 
   if (email) {
-    return <VerifyOTPForm />;
+    return <VerifyOTPForm variant="forget-password" />;
   }
 
   return <ForgetPassword />;
