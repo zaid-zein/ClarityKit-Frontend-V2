@@ -2,14 +2,28 @@ import React from 'react';
 import ReactDropzone from 'react-dropzone';
 
 import { Icons } from '@/components/icons';
-import { useCropper } from '@/providers/cropper-provider';
+import { usePreprocessing } from '@/providers/preprocessing-provider-v2';
+import { uploadImage } from '@/utils/images';
 
 export const Dropzone = () => {
-  const { uploadFile } = useCropper();
+  const { updateMetadata, updateStage, activeStage } = usePreprocessing();
 
   return (
     <ReactDropzone
-      onDropAccepted={uploadFile}
+      onDropAccepted={(e) =>
+        uploadImage(e, (uploadedImage) => {
+          updateMetadata({
+            imageHeight: uploadedImage.height,
+            imageName: uploadedImage.name,
+            imageType: uploadedImage.type,
+            imageWidth: uploadedImage.width,
+          });
+
+          updateStage(activeStage, {
+            preprocessingImage: uploadedImage.src,
+          });
+        })
+      }
       multiple={false}
       accept={{
         'image/jpg': [],

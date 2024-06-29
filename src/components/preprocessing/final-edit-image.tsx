@@ -1,12 +1,20 @@
 import React from 'react';
 
+import { Cropper } from '@/components/preprocessing/cropper';
 import { SinglePreview } from '@/components/preprocessing/single-preview';
-import { usePreprocessing } from '@/providers/preprocessing-provider';
+import { usePreprocessing } from '@/providers/preprocessing-provider-v2';
 
 const FinalEditImage = () => {
-  const { postprocessImage, preprocessImage } = usePreprocessing();
+  const { stages, activeStage } = usePreprocessing();
+  const { preprocessingImage, confirmed, postprocessingImage } = stages[activeStage] || {};
 
-  return <SinglePreview src={postprocessImage || preprocessImage} />;
+  if (confirmed) {
+    return <SinglePreview src={postprocessingImage!} />;
+  }
+
+  if (preprocessingImage) {
+    return <Cropper src={preprocessingImage} />;
+  }
 };
 
 export default FinalEditImage;

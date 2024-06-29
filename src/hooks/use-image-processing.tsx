@@ -1,6 +1,6 @@
 import { useToast } from '@/components/ui/use-toast';
 import { CUSTOM_ERROR_MESSAGE } from '@/constants/messages';
-import { usePreprocessing } from '@/providers/preprocessing-provider';
+import { usePreprocessing } from '@/providers/preprocessing-provider-v2';
 import { convertUrlToFile } from '@/utils/preprocessing';
 
 type ServiceMethod = (
@@ -22,15 +22,17 @@ type ServiceMethod = (
 
 export const useImageProcessing = (serviceMethod: ServiceMethod) => {
   const { toast } = useToast();
-  const { preprocessImage, postprocessImage, imageName, imageType, update, isPending } = usePreprocessing();
+  const { stages, activeStage, metadata, updateIsPending, updateStage, isPending } = usePreprocessing();
+  const { imageType, imageName } = metadata || {};
+  const { preprocessingImage, postprocessingImage, confirmed } = stages[activeStage] || {};
 
   const processImageHandler = async () => {
     if (isPending) return;
 
-    update({ isPending: true });
+    updateIsPending(true);
 
     try {
-      const file = await convertUrlToFile(preprocessImage, imageName, imageType);
+      const file = await convertUrlToFile(preprocessingImage!, imageName, imageType);
 
       if (!file) {
         throw new Error('File conversion failed');
@@ -43,18 +45,20 @@ export const useImageProcessing = (serviceMethod: ServiceMethod) => {
       }
 
       const imageUrl = results.data;
-      update({ postprocessImage: imageUrl, isPending: false });
+      updateStage(activeStage, { postprocessingImage: imageUrl });
+      updateIsPending(false);
     } catch (error) {
       console.error('Something went wrong!', error);
-      update({ isPending: false });
+      updateIsPending(false);
       toast({ title: 'Something went wrong!', description: CUSTOM_ERROR_MESSAGE, variant: 'destructive' });
     }
   };
 
   return {
-    preprocessImage,
-    postprocessImage,
+    postprocessingImage,
+    preprocessingImage,
     isPending,
     processImageHandler,
+    confirmed,
   };
 };
