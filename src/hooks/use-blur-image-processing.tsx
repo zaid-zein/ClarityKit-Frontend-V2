@@ -1,7 +1,8 @@
 import { useToast } from '@/components/ui/use-toast';
 import { CUSTOM_ERROR_MESSAGE } from '@/constants/messages';
 import { useBlur } from '@/providers/blur-provider';
-import { usePreprocessing } from '@/providers/preprocessing-provider';
+import { usePreprocessing } from '@/providers/preprocessing-provider-v2';
+import { createDrawingImage } from '@/utils/blur';
 import { convertUrlToFile } from '@/utils/preprocessing';
 
 type ServiceMethod = (
@@ -23,19 +24,21 @@ type ServiceMethod = (
 >;
 
 export const useBlurImageProcessing = (serviceMethod: ServiceMethod) => {
-  const { exportDrawingImage } = useBlur();
   const { toast } = useToast();
-  const { preprocessImage, postprocessImage, imageName, imageType, update, isPending } = usePreprocessing();
+  const { stageRef } = useBlur();
+  const { stages, activeStage, metadata, updateIsPending, updateStage, isPending } = usePreprocessing();
+  const { imageType, imageName } = metadata || {};
+  const { preprocessingImage, postprocessingImage, confirmed } = stages[activeStage] || {};
 
   const processImageHandler = async () => {
-    if (isPending || postprocessImage) return;
+    if (isPending || postprocessingImage) return;
 
-    update({ isPending: true });
+    updateIsPending(true);
 
     try {
-      const blurImage = exportDrawingImage();
+      const blurImage = createDrawingImage(stageRef.current);
       const [image, mask] = await Promise.all([
-        convertUrlToFile(preprocessImage, imageName, imageType),
+        convertUrlToFile(preprocessingImage!, imageName, imageType),
         convertUrlToFile(blurImage, imageName, imageType),
       ]);
 
@@ -50,18 +53,20 @@ export const useBlurImageProcessing = (serviceMethod: ServiceMethod) => {
       }
 
       const imageUrl = results.data;
-      update({ postprocessImage: imageUrl, isPending: false });
+      updateStage(activeStage, { postprocessingImage: imageUrl });
+      updateIsPending(false);
     } catch (error) {
       console.error('Something went wrong!', error);
-      update({ isPending: false });
+      updateIsPending(false);
       toast({ title: 'Something went wrong!', description: CUSTOM_ERROR_MESSAGE, variant: 'destructive' });
     }
   };
 
   return {
-    preprocessImage,
-    postprocessImage,
+    postprocessingImage,
+    preprocessingImage,
     isPending,
     processImageHandler,
+    confirmed,
   };
 };

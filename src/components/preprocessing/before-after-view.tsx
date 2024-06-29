@@ -8,8 +8,8 @@ import {
 } from '@/components/preprocessing/compare-wrapper';
 
 interface BeforeAfterViewProps {
-  beforeImage: string;
-  afterImage: string;
+  beforeImage?: string;
+  afterImage?: string;
 }
 
 export const BeforeAfterView = ({ beforeImage, afterImage }: BeforeAfterViewProps) => {
