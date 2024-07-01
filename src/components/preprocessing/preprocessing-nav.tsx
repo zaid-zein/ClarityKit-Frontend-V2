@@ -25,6 +25,8 @@ export const PreprocessingNav = () => {
   const isCropperEditorStage = [EDIT_IMAGE, FINAL_EDIT_IMAGE].includes(activeStage);
   const showPrevious = isCropperEditorStage || BLUR_IMAGE === activeStage;
 
+  const hideNext = !showPrevious && !postprocessingImage;
+
   if (!preprocessingImage) return;
 
   return (
@@ -83,10 +85,13 @@ export const PreprocessingNav = () => {
         </Button>
 
         <Button
-          className={cn({ 'pointer-events-none opacity-50': !confirmed || activeStage === FINAL_EDIT_IMAGE })}
+          className={cn({
+            'pointer-events-none opacity-50':
+              hideNext || (!confirmed && showPrevious) || activeStage === FINAL_EDIT_IMAGE,
+          })}
           variant="outline"
           onClick={() => {
-            if (!confirmed) return;
+            if (hideNext || (!confirmed && showPrevious) || activeStage === FINAL_EDIT_IMAGE) return;
             forward();
           }}
           title="Proceed to next"
