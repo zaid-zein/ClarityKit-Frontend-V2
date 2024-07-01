@@ -2,7 +2,7 @@ import React from 'react';
 import ReactDropzone from 'react-dropzone';
 
 import { Icons } from '@/components/icons';
-import { usePreprocessing } from '@/providers/preprocessing-provider-v2';
+import { usePreprocessing } from '@/providers/preprocessing-provider';
 import { uploadImage } from '@/utils/images';
 
 export const Dropzone = () => {

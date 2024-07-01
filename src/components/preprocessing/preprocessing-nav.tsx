@@ -4,7 +4,7 @@ import React from 'react';
 
 import { Icons } from '@/components/icons';
 import { Button } from '@/components/ui/button';
-import { EDIT_IMAGE, FINAL_EDIT_IMAGE, usePreprocessing } from '@/providers/preprocessing-provider-v2';
+import { BLUR_IMAGE, EDIT_IMAGE, FINAL_EDIT_IMAGE, usePreprocessing } from '@/providers/preprocessing-provider';
 import { cn } from '@/utils/cn';
 import { createImage, destroy } from '@/utils/cropper';
 import { promptSaveAs } from '@/utils/preprocessing';
@@ -23,6 +23,7 @@ export const PreprocessingNav = () => {
   } = usePreprocessing();
   const { confirmed, postprocessingImage, preprocessingImage } = stages[activeStage] || {};
   const isCropperEditorStage = [EDIT_IMAGE, FINAL_EDIT_IMAGE].includes(activeStage);
+  const showPrevious = isCropperEditorStage || BLUR_IMAGE === activeStage;
 
   if (!preprocessingImage) return;
 
@@ -45,7 +46,9 @@ export const PreprocessingNav = () => {
         <Button
           size="icon"
           variant="outline"
-          onClick={() => promptSaveAs(confirmed ? postprocessingImage : preprocessingImage, imageName)}
+          onClick={() =>
+            promptSaveAs(confirmed ? postprocessingImage || preprocessingImage : preprocessingImage, imageName)
+          }
           title="Download"
         >
           <Icons.download className="size-6" />
@@ -53,19 +56,21 @@ export const PreprocessingNav = () => {
       </div>
 
       <div className="flex flex-wrap gap-3">
-        <Button
-          className={cn({ 'pointer-events-none opacity-50': !confirmed })}
-          variant="outline"
-          onClick={() => {
-            if (!confirmed) return;
+        {showPrevious && (
+          <Button
+            className={cn({ 'pointer-events-none opacity-50': !confirmed })}
+            variant="outline"
+            onClick={() => {
+              if (!confirmed) return;
 
-            unConfirm();
-          }}
-          title="Previous Step"
-        >
-          <Icons.back className="mr-2 size-6" />
-          Previous
-        </Button>
+              unConfirm();
+            }}
+            title="Previous Step"
+          >
+            <Icons.back className="mr-2 size-6" />
+            Previous
+          </Button>
+        )}
 
         <Button
           className={cn({ 'pointer-events-none opacity-50': activeStage === FINAL_EDIT_IMAGE })}
@@ -107,7 +112,7 @@ export const PreprocessingNav = () => {
           </Button>
         )}
 
-        {!isCropperEditorStage && (
+        {BLUR_IMAGE === activeStage && (
           <Button
             className={cn({ 'pointer-events-none opacity-50': confirmed || !postprocessingImage })}
             variant="outline"

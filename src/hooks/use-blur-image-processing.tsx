@@ -1,7 +1,7 @@
 import { useToast } from '@/components/ui/use-toast';
 import { CUSTOM_ERROR_MESSAGE } from '@/constants/messages';
 import { useBlur } from '@/providers/blur-provider';
-import { usePreprocessing } from '@/providers/preprocessing-provider-v2';
+import { usePreprocessing } from '@/providers/preprocessing-provider';
 import { createDrawingImage } from '@/utils/blur';
 import { convertUrlToFile } from '@/utils/preprocessing';
 
@@ -9,7 +9,8 @@ type ServiceMethod = (
   image: File,
   mask: File,
   name: string,
-  type: string
+  type: string,
+  blurDegree: number
 ) => Promise<
   | {
       success: boolean;
@@ -25,7 +26,7 @@ type ServiceMethod = (
 
 export const useBlurImageProcessing = (serviceMethod: ServiceMethod) => {
   const { toast } = useToast();
-  const { stageRef } = useBlur();
+  const { stageRef, blurDegree } = useBlur();
   const { stages, activeStage, metadata, updateIsPending, updateStage, isPending } = usePreprocessing();
   const { imageType, imageName } = metadata || {};
   const { preprocessingImage, postprocessingImage, confirmed } = stages[activeStage] || {};
@@ -46,7 +47,7 @@ export const useBlurImageProcessing = (serviceMethod: ServiceMethod) => {
         throw new Error('File conversion failed');
       }
 
-      const results = await serviceMethod(image, mask, imageName, imageType);
+      const results = await serviceMethod(image, mask, imageName, imageType, +blurDegree);
 
       if (!results.success) {
         throw new Error(results.message || 'Image processing failed');

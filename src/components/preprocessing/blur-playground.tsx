@@ -1,7 +1,7 @@
 import React from 'react';
 
-import { KonvaCanvas } from '@/components/preprocessing/Konva-canvas';
-import { usePreprocessing } from '@/providers/preprocessing-provider-v2';
+import { KonvaCanvas } from '@/components/preprocessing/konva-canvas';
+import { usePreprocessing } from '@/providers/preprocessing-provider';
 import { enlargeAspect } from '@/utils/images';
 
 export const BlurPlayground = () => {
@@ -11,7 +11,7 @@ export const BlurPlayground = () => {
 
   return (
     <>
-      <div className="bg-stripes-gray grid min-h-[550px] w-full place-items-center justify-center p-8">
+      <div className="bg-stripes-gray my-8 grid min-h-[550px] w-full place-items-center justify-center p-8">
         <div className="relative">
           <KonvaCanvas />
           <img
