@@ -13,7 +13,7 @@ interface CropperProps {
 export const Cropper = ({ src }: CropperProps) => {
   const { cropperRef, metadata } = usePreprocessing();
   const { imageHeight, imageWidth } = metadata || {};
-  const initialAspectRatio = imageWidth / imageHeight;
+  const initialAspectRatio = imageWidth! / imageHeight!;
 
   return (
     <div className="relative">

@@ -7,7 +7,7 @@ import { enlargeAspect } from '@/utils/images';
 export const BlurPlayground = () => {
   const { stages, activeStage, metadata } = usePreprocessing();
   const { imageHeight, imageWidth } = metadata || {};
-  const [updateWidth, updateHeight] = enlargeAspect(imageWidth, imageHeight);
+  const [updateWidth, updateHeight] = enlargeAspect(imageWidth!, imageHeight!);
 
   return (
     <>

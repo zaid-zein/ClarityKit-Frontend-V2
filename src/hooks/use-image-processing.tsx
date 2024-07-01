@@ -32,13 +32,13 @@ export const useImageProcessing = (serviceMethod: ServiceMethod) => {
     updateIsPending(true);
 
     try {
-      const file = await convertUrlToFile(preprocessingImage!, imageName, imageType);
+      const file = await convertUrlToFile(preprocessingImage!, imageName!, imageType!);
 
       if (!file) {
         throw new Error('File conversion failed');
       }
 
-      const results = await serviceMethod(file, imageName, imageType);
+      const results = await serviceMethod(file, imageName!, imageType!);
 
       if (!results.success) {
         throw new Error(results.message || 'Image processing failed');
