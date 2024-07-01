@@ -20,10 +20,10 @@ type Stages =
   | 'FINAL_EDIT_IMAGE';
 
 type Metadata = {
-  imageName: string;
-  imageType: string;
-  imageHeight: number;
-  imageWidth: number;
+  imageName?: string;
+  imageType?: string;
+  imageHeight?: number;
+  imageWidth?: number;
 };
 
 type EditorStages = Record<Stages, StageData>;
@@ -202,7 +202,7 @@ export const PreprocessingProvider = ({ children }: PropsWithChildren) => {
 
   const updateMetadata = (value: Metadata) => {
     setMetadata((prevState) => ({
-      prevState,
+      ...prevState,
       ...value,
     }));
   };

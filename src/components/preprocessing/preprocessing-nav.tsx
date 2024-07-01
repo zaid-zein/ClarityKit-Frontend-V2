@@ -20,6 +20,7 @@ export const PreprocessingNav = () => {
     activeStage,
     reset,
     cropperRef,
+    updateMetadata,
   } = usePreprocessing();
   const { confirmed, postprocessingImage, preprocessingImage } = stages[activeStage] || {};
   const isCropperEditorStage = [EDIT_IMAGE, FINAL_EDIT_IMAGE].includes(activeStage);
@@ -107,8 +108,9 @@ export const PreprocessingNav = () => {
             onClick={() => {
               if (confirmed) return;
 
-              const image = createImage(cropperRef?.current?.cropper);
-              updateStage(activeStage, { confirmed: true, postprocessingImage: image });
+              const { url, width, height } = createImage(cropperRef?.current?.cropper) || {};
+              updateMetadata({ imageHeight: height, imageWidth: width });
+              updateStage(activeStage, { confirmed: true, postprocessingImage: url });
             }}
             title="Proceed to next"
           >

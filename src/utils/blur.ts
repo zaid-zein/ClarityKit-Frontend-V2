@@ -1,12 +1,12 @@
 /* eslint-disable  @typescript-eslint/no-explicit-any */
-export const createDrawingImage = (stage: any) => {
+export const createDrawingImage = (stage: any, width: number, height: number) => {
   if (!stage || !stage.children) return '';
 
   const layer = stage.children[0];
   // Create a new canvas with the black background and white drawing
   const backgroundCanvas = document.createElement('canvas');
-  backgroundCanvas.width = stage.width();
-  backgroundCanvas.height = stage.height();
+  backgroundCanvas.width = width;
+  backgroundCanvas.height = height;
   const ctx = backgroundCanvas.getContext('2d');
 
   if (!ctx) return '';

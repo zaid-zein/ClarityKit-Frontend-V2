@@ -28,7 +28,7 @@ export const useBlurImageProcessing = (serviceMethod: ServiceMethod) => {
   const { toast } = useToast();
   const { stageRef, blurDegree } = useBlur();
   const { stages, activeStage, metadata, updateIsPending, updateStage, isPending } = usePreprocessing();
-  const { imageType, imageName } = metadata || {};
+  const { imageType, imageName, imageWidth, imageHeight } = metadata || {};
   const { preprocessingImage, postprocessingImage, confirmed } = stages[activeStage] || {};
 
   const processImageHandler = async () => {
@@ -37,17 +37,17 @@ export const useBlurImageProcessing = (serviceMethod: ServiceMethod) => {
     updateIsPending(true);
 
     try {
-      const blurImage = createDrawingImage(stageRef.current);
+      const blurImage = createDrawingImage(stageRef.current, imageWidth!, imageHeight!);
       const [image, mask] = await Promise.all([
-        convertUrlToFile(preprocessingImage!, imageName, imageType),
-        convertUrlToFile(blurImage, imageName, imageType),
+        convertUrlToFile(preprocessingImage!, imageName!, imageType!),
+        convertUrlToFile(blurImage, imageName!, imageType!),
       ]);
 
       if (!image || !mask) {
         throw new Error('File conversion failed');
       }
 
-      const results = await serviceMethod(image, mask, imageName, imageType, +blurDegree);
+      const results = await serviceMethod(image, mask, imageName!, imageType!, +blurDegree);
 
       if (!results.success) {
         throw new Error(results.message || 'Image processing failed');
