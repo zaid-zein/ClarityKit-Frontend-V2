@@ -1,6 +1,6 @@
 import { useToast } from '@/components/ui/use-toast';
 import { CUSTOM_ERROR_MESSAGE } from '@/constants/messages';
-import { usePreprocessing } from '@/providers/preprocessing-provider-v2';
+import { usePreprocessing } from '@/providers/preprocessing-provider';
 import { convertUrlToFile } from '@/utils/preprocessing';
 
 type ServiceMethod = (

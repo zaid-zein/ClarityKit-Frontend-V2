@@ -43,7 +43,7 @@ export function VerifyOTPForm({ variant }: VerifyOTPFormProps) {
           description: 'You will promoted to change your password.',
         });
 
-        updateVerifyAccountInfo({ token: otpResults.token });
+        updateVerifyAccountInfo({ token: otpResults.token, otp: +values.otp });
         return;
       }
 

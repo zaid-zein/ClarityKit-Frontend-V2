@@ -9,14 +9,18 @@ interface BlurContextValue {
   stageRef?: any;
   updateTool(value: string): void;
   updateStrokeWidth(value: number): void;
+  updateBlurDegree(value: number): void;
   strokeWidth: number;
+  blurDegree: number;
 }
 
 const blurDefaultValue: BlurContextValue = {
   tool: 'pen',
   updateTool: () => {},
   updateStrokeWidth: () => {},
+  updateBlurDegree: () => {},
   strokeWidth: 10,
+  blurDegree: 50,
 };
 
 const BlurContext = createContext(blurDefaultValue);
@@ -26,7 +30,8 @@ export const useBlur = () => useContext(BlurContext);
 export const BlurProvider = ({ children }: PropsWithChildren) => {
   const stageRef = useRef<any>(null);
   const [tool, setTool] = useState('pen');
-  const [strokeWidth, setStrokeWidth] = useState<number>(10);
+  const [strokeWidth, setStrokeWidth] = useState<number>(30);
+  const [blurDegree, setBlurDegree] = useState<number>(50);
 
   const updateTool = (value: string) => {
     setTool(value);
@@ -36,12 +41,18 @@ export const BlurProvider = ({ children }: PropsWithChildren) => {
     setStrokeWidth(value);
   };
 
+  const updateBlurDegree = (value: number) => {
+    setBlurDegree(value);
+  };
+
   const values = {
-    tool,
+    blurDegree,
+    stageRef,
     strokeWidth,
+    tool,
+    updateBlurDegree,
     updateStrokeWidth,
     updateTool,
-    stageRef,
   };
 
   return <BlurContext.Provider value={values}>{children}</BlurContext.Provider>;

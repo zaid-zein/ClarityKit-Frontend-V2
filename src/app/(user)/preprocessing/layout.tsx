@@ -4,7 +4,7 @@ import { Blocker } from '@/components/navigation-block';
 import { EditorSteps } from '@/components/preprocessing/editor-steps';
 import { PreprocessingNav } from '@/components/preprocessing/preprocessing-nav';
 import { BlurProvider } from '@/providers/blur-provider';
-import { PreprocessingProvider } from '@/providers/preprocessing-provider-v2';
+import { PreprocessingProvider } from '@/providers/preprocessing-provider';
 
 export default function RootLayout({
   children,

@@ -2,7 +2,7 @@ import React from 'react';
 
 import { Cropper } from '@/components/preprocessing/cropper';
 import { SinglePreview } from '@/components/preprocessing/single-preview';
-import { usePreprocessing } from '@/providers/preprocessing-provider-v2';
+import { usePreprocessing } from '@/providers/preprocessing-provider';
 
 const FinalEditImage = () => {
   const { stages, activeStage } = usePreprocessing();

@@ -13,7 +13,7 @@ import {
   BLUR_IMAGE,
   FINAL_EDIT_IMAGE,
   usePreprocessing,
-} from '@/providers/preprocessing-provider-v2';
+} from '@/providers/preprocessing-provider';
 
 const stageComponents = {
   [EDIT_IMAGE]: dynamic(() => import('@/components/preprocessing/edit-image'), {

@@ -2,7 +2,7 @@ import React from 'react';
 import { Cropper as ReactCropper } from 'react-cropper';
 
 import { CustomizeButtons } from '@/components/preprocessing/customize-buttons';
-import { usePreprocessing } from '@/providers/preprocessing-provider-v2';
+import { usePreprocessing } from '@/providers/preprocessing-provider';
 
 import 'cropperjs/dist/cropper.css';
 
@@ -18,6 +18,7 @@ export const Cropper = ({ src }: CropperProps) => {
   return (
     <div className="relative">
       <ReactCropper
+        className="mx-12"
         dragMode="crop"
         initialAspectRatio={initialAspectRatio}
         minContainerHeight={604}

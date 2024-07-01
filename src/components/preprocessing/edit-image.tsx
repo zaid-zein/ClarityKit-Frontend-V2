@@ -2,7 +2,7 @@ import React from 'react';
 
 import { Cropper } from '@/components/preprocessing/cropper';
 import { Dropzone } from '@/components/preprocessing/dropzone';
-import { usePreprocessing } from '@/providers/preprocessing-provider-v2';
+import { usePreprocessing } from '@/providers/preprocessing-provider';
 
 import { SinglePreview } from './single-preview';
 

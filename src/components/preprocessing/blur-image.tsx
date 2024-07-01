@@ -25,8 +25,8 @@ const BlurImage = () => {
         <Icons.draw className="mr-2 size-4" /> Start drawing...
       </h1>
 
-      <BlurPlayground />
       <BlurConfig />
+      <BlurPlayground />
 
       <Button
         className={cn('mx-auto mb-4 flex text-center', {

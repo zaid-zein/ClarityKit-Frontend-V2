@@ -163,7 +163,7 @@ export const removeBackground = async (image: File, name: string, type: string) 
   }
 };
 
-export const blurImage = async (image: File, mask: File, name: string, type: string) => {
+export const blurImage = async (image: File, mask: File, name: string, type: string, blurDegree: number = 21) => {
   try {
     const formData = new FormData();
     formData.append('source_image', image);
@@ -177,7 +177,7 @@ export const blurImage = async (image: File, mask: File, name: string, type: str
       throw new Error('Invalid or expired token');
     }
 
-    const res = await fetch(BLUR_IMAGE, {
+    const res = await fetch(`${BLUR_IMAGE}?blur_degree=${blurDegree}`, {
       method: 'POST',
       headers: {
         authorization: `bearer ${token}`,

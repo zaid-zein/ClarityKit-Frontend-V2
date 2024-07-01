@@ -2,7 +2,7 @@
 
 import React from 'react';
 
-import { EDITOR_STEPS, usePreprocessing } from '@/providers/preprocessing-provider-v2';
+import { EDITOR_STEPS, usePreprocessing } from '@/providers/preprocessing-provider';
 import { cn } from '@/utils/cn';
 
 export const EditorSteps = () => {
