@@ -14,7 +14,7 @@ export const PreprocessingNav = () => {
     skip,
     unConfirm,
     forward,
-    metadata: { imageName } = {},
+    metadata: { imageName, imageWidth, imageHeight } = {},
     stages,
     updateStage,
     activeStage,
@@ -109,7 +109,7 @@ export const PreprocessingNav = () => {
               if (confirmed) return;
 
               const { url, width, height } = createImage(cropperRef?.current?.cropper) || {};
-              updateMetadata({ imageHeight: height, imageWidth: width });
+              updateMetadata({ imageHeight: height || imageHeight, imageWidth: width || imageWidth });
               updateStage(activeStage, { confirmed: true, postprocessingImage: url });
             }}
             title="Proceed to next"
