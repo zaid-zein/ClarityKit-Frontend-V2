@@ -55,7 +55,7 @@ export function RegisterForm() {
         description: results.message,
       });
 
-      updateVerifyAccountInfo({ email: values.email });
+      updateVerifyAccountInfo({ email: values.email, password: values.password });
 
       return;
     }

@@ -105,14 +105,17 @@ export const PreprocessingNav = () => {
           <Button
             className={cn({ 'pointer-events-none opacity-50': confirmed })}
             variant="outline"
+            title="Proceed to next"
             onClick={() => {
               if (confirmed) return;
 
               const { url, width, height } = createImage(cropperRef?.current?.cropper) || {};
-              updateMetadata({ imageHeight: height || imageHeight, imageWidth: width || imageWidth });
+              const updatedImageHeight = height || imageHeight;
+              const updatedImageWidth = width || imageWidth;
+
+              updateMetadata({ imageHeight: updatedImageHeight, imageWidth: updatedImageWidth });
               updateStage(activeStage, { confirmed: true, postprocessingImage: url });
             }}
-            title="Proceed to next"
           >
             Confirm
             <Icons.confirm className="ml-2 size-6" />

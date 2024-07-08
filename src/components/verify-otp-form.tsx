@@ -23,7 +23,7 @@ interface VerifyOTPFormProps {
 }
 
 export function VerifyOTPForm({ variant }: VerifyOTPFormProps) {
-  const { email, updateVerifyAccountInfo } = useVerifyAccount();
+  const { email, updateVerifyAccountInfo, password } = useVerifyAccount();
   const form = useForm<z.infer<typeof FormSchema>>({
     resolver: zodResolver(FormSchema),
     defaultValues: {
@@ -32,6 +32,7 @@ export function VerifyOTPForm({ variant }: VerifyOTPFormProps) {
   });
 
   const { isSubmitting } = form.formState;
+  const showResendButton = !!email && !!password;
 
   async function onSubmit(values: z.infer<typeof FormSchema>) {
     const otpResults = await authService.verifyOtp(email!, +values.otp);
@@ -61,8 +62,28 @@ export function VerifyOTPForm({ variant }: VerifyOTPFormProps) {
     toast({
       title: 'Something went wrong!',
       description: otpResults.message,
+      variant: 'destructive',
     });
   }
+
+  const resendHandler = async () => {
+    const results = await authService.resendVerifyOtp(email!, password!);
+
+    if (results.success) {
+      toast({
+        title: 'OTP resent successfully',
+        description: results.message,
+      });
+
+      return;
+    }
+
+    toast({
+      title: 'Something went wrong!',
+      description: results.message,
+      variant: 'destructive',
+    });
+  };
 
   return (
     <Card className="mx-auto max-w-md">
@@ -104,6 +125,12 @@ export function VerifyOTPForm({ variant }: VerifyOTPFormProps) {
             </Button>
           </form>
         </Form>
+
+        {showResendButton && (
+          <Button variant="link" onClick={resendHandler} className="px-0">
+            Resend OTP
+          </Button>
+        )}
       </CardContent>
     </Card>
   );

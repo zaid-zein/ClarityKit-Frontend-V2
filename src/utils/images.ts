@@ -38,3 +38,20 @@ export const uploadImage = (e: File[], callback: (data: UploadedData) => void) =
 
   reader.readAsDataURL(file);
 };
+
+export const getImageDimensions = (url: string, callback: (width?: number, height?: number) => void) => {
+  const img = new Image();
+
+  img.onload = function () {
+    const width = Math.floor(img.width);
+    const height = Math.floor(img.height);
+    callback(width, height);
+  };
+
+  img.onerror = function () {
+    console.error('Error loading image');
+    callback();
+  };
+
+  img.src = url;
+};

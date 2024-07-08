@@ -1,6 +1,7 @@
 import { useToast } from '@/components/ui/use-toast';
 import { CUSTOM_ERROR_MESSAGE } from '@/constants/messages';
 import { usePreprocessing } from '@/providers/preprocessing-provider';
+import { getImageDimensions } from '@/utils/images';
 import { convertUrlToFile } from '@/utils/preprocessing';
 
 type ServiceMethod = (
@@ -22,7 +23,7 @@ type ServiceMethod = (
 
 export const useImageProcessing = (serviceMethod: ServiceMethod) => {
   const { toast } = useToast();
-  const { stages, activeStage, metadata, updateIsPending, updateStage, isPending } = usePreprocessing();
+  const { stages, activeStage, metadata, updateIsPending, updateStage, isPending, updateMetadata } = usePreprocessing();
   const { imageType, imageName } = metadata || {};
   const { preprocessingImage, postprocessingImage, confirmed } = stages[activeStage] || {};
 
@@ -40,13 +41,16 @@ export const useImageProcessing = (serviceMethod: ServiceMethod) => {
 
       const results = await serviceMethod(file, imageName!, imageType!);
 
-      if (!results.success) {
+      if (!results.success || !results.data) {
         throw new Error(results.message || 'Image processing failed');
       }
 
       const imageUrl = results.data;
-      updateStage(activeStage, { postprocessingImage: imageUrl });
-      updateIsPending(false);
+      getImageDimensions(imageUrl, (width, height) => {
+        updateMetadata({ postImageHeight: height, postImageWidth: width });
+        updateStage(activeStage, { postprocessingImage: imageUrl });
+        updateIsPending(false);
+      });
     } catch (error) {
       console.error('Something went wrong!', error);
       updateIsPending(false);

@@ -3,6 +3,7 @@ import { CUSTOM_ERROR_MESSAGE } from '@/constants/messages';
 import { useBlur } from '@/providers/blur-provider';
 import { usePreprocessing } from '@/providers/preprocessing-provider';
 import { createDrawingImage } from '@/utils/blur';
+import { getImageDimensions } from '@/utils/images';
 import { convertUrlToFile } from '@/utils/preprocessing';
 
 type ServiceMethod = (
@@ -27,7 +28,7 @@ type ServiceMethod = (
 export const useBlurImageProcessing = (serviceMethod: ServiceMethod) => {
   const { toast } = useToast();
   const { stageRef, blurDegree } = useBlur();
-  const { stages, activeStage, metadata, updateIsPending, updateStage, isPending } = usePreprocessing();
+  const { stages, activeStage, metadata, updateIsPending, updateStage, isPending, updateMetadata } = usePreprocessing();
   const { imageType, imageName, imageWidth, imageHeight } = metadata || {};
   const { preprocessingImage, postprocessingImage, confirmed } = stages[activeStage] || {};
 
@@ -48,14 +49,17 @@ export const useBlurImageProcessing = (serviceMethod: ServiceMethod) => {
       }
 
       const results = await serviceMethod(image, mask, imageName!, imageType!, +blurDegree);
+      const imageUrl = results.data;
 
-      if (!results.success) {
+      if (!results.success || !imageUrl) {
         throw new Error(results.message || 'Image processing failed');
       }
 
-      const imageUrl = results.data;
-      updateStage(activeStage, { postprocessingImage: imageUrl });
-      updateIsPending(false);
+      getImageDimensions(imageUrl, (width, height) => {
+        updateMetadata({ postImageHeight: height, postImageWidth: width });
+        updateStage(activeStage, { postprocessingImage: imageUrl });
+        updateIsPending(false);
+      });
     } catch (error) {
       console.error('Something went wrong!', error);
       updateIsPending(false);
