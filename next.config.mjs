@@ -18,6 +18,7 @@ const nextConfig = {
   poweredByHeader: false,
   skipTrailingSlashRedirect: true,
   trailingSlash: false,
+  transpilePackages: ['geist'],
   images: {
     unoptimized: true,
   },

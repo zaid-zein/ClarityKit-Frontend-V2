@@ -2,6 +2,7 @@ import React from 'react';
 import { Cropper as ReactCropper } from 'react-cropper';
 
 import { CustomizeButtons } from '@/components/preprocessing/customize-buttons';
+import { useCropperKeydown } from '@/hooks/use-cropper-keydown';
 import { usePreprocessing } from '@/providers/preprocessing-provider';
 
 import 'cropperjs/dist/cropper.css';
@@ -14,6 +15,8 @@ export const Cropper = ({ src }: CropperProps) => {
   const { cropperRef, metadata } = usePreprocessing();
   const { imageHeight, imageWidth } = metadata || {};
   const initialAspectRatio = imageWidth! / imageHeight!;
+
+  useCropperKeydown();
 
   return (
     <div className="relative">

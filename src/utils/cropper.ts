@@ -61,5 +61,9 @@ export const createImage = (cropper?: Cropper) => {
 
   const canvas = cropper.getCroppedCanvas();
   const { width, height } = cropper.getData();
-  return { url: canvas.toDataURL(), width, height };
+
+  const updatedHeight = Math.floor(height);
+  const updatedWidth = Math.floor(width);
+
+  return { url: canvas.toDataURL(), width: updatedWidth, height: updatedHeight };
 };

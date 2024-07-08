@@ -24,6 +24,8 @@ type Metadata = {
   imageType?: string;
   imageHeight?: number;
   imageWidth?: number;
+  postImageHeight?: number;
+  postImageWidth?: number;
 };
 
 type EditorStages = Record<Stages, StageData>;
@@ -154,9 +156,15 @@ export const PreprocessingProvider = ({ children }: PropsWithChildren) => {
     const currentStageIndex = STAGES_ORDER.indexOf(activeStage);
     const nextStage = STAGES_ORDER[currentStageIndex + 1];
     const { postprocessingImage, preprocessingImage } = stages[activeStage];
+    const { postImageHeight, postImageWidth, imageHeight, imageWidth } = metadata;
+
+    const updatedImage = postprocessingImage || preprocessingImage;
+    const updatedImageHeight = postImageHeight || imageHeight;
+    const updatedImageWidth = postImageWidth || imageWidth;
 
     setActiveStage(nextStage);
-    updateStage(nextStage, { preprocessingImage: postprocessingImage || preprocessingImage });
+    updateMetadata({ imageHeight: updatedImageHeight, imageWidth: updatedImageWidth });
+    updateStage(nextStage, { preprocessingImage: updatedImage });
   };
 
   const unConfirm = () => {

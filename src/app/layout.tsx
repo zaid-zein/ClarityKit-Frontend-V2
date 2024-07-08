@@ -1,3 +1,4 @@
+// eslint-disable-next-line import/no-unresolved
 import { GeistSans } from 'geist/font/sans';
 import type { Metadata } from 'next';
 import React from 'react';
