@@ -60,10 +60,10 @@ export const createImage = (cropper?: Cropper) => {
   if (!cropper) return;
 
   const canvas = cropper.getCroppedCanvas();
-  const { width, height } = cropper.getData();
+  const { width, height } = cropper.getData(true);
 
-  const updatedHeight = Math.floor(height);
-  const updatedWidth = Math.floor(width);
+  const updatedHeight = Math.round(height);
+  const updatedWidth = Math.round(width);
 
   return { url: canvas.toDataURL(), width: updatedWidth, height: updatedHeight };
 };

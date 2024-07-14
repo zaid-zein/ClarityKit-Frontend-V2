@@ -2,9 +2,8 @@ import React from 'react';
 
 import { Cropper } from '@/components/preprocessing/cropper';
 import { Dropzone } from '@/components/preprocessing/dropzone';
+import { SinglePreview } from '@/components/preprocessing/single-preview';
 import { usePreprocessing } from '@/providers/preprocessing-provider';
-
-import { SinglePreview } from './single-preview';
 
 const EditImage = () => {
   const { stages, activeStage } = usePreprocessing();

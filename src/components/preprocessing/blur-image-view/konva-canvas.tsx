@@ -4,12 +4,6 @@ import { Stage, Layer, Line } from 'react-konva';
 
 import { useBlur } from '@/providers/blur-provider';
 
-interface LineType {
-  tool: string;
-  points: number[];
-  strokeWidth: number;
-}
-
 const CustomCursor = () => {
   const { strokeWidth, stageRef } = useBlur();
   const [cursorPos, setCursorPos] = useState({ x: 0, y: 0 });
@@ -64,8 +58,7 @@ const CustomCursor = () => {
 };
 
 export const KonvaCanvas = () => {
-  const { tool, strokeWidth, stageRef } = useBlur();
-  const [lines, setLines] = useState<LineType[]>([]);
+  const { tool, strokeWidth, stageRef, setLines, lines } = useBlur();
   const isDrawing = useRef(false);
   const wrapperRef = useRef<HTMLDivElement>(null);
 

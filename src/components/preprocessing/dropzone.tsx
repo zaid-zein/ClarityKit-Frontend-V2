@@ -13,10 +13,10 @@ export const Dropzone = () => {
       onDropAccepted={(e) =>
         uploadImage(e, (uploadedImage) => {
           updateMetadata({
-            imageHeight: uploadedImage.height,
+            imageHeight: Math.round(uploadedImage.height),
+            imageWidth: Math.round(uploadedImage.width),
             imageName: uploadedImage.name,
             imageType: uploadedImage.type,
-            imageWidth: uploadedImage.width,
           });
 
           updateStage(activeStage, {
