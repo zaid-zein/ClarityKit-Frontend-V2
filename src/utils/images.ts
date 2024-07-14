@@ -1,11 +1,3 @@
-export const enlargeAspect = (width: number, height: number) => {
-  if (width <= 480) {
-    return [width * 2.5, height * 2.5];
-  }
-
-  return [width, height];
-};
-
 interface UploadedData {
   name: string;
   type: string;
@@ -43,8 +35,8 @@ export const getImageDimensions = (url: string, callback: (width?: number, heigh
   const img = new Image();
 
   img.onload = function () {
-    const width = Math.floor(img.width);
-    const height = Math.floor(img.height);
+    const width = Math.round(img.width);
+    const height = Math.round(img.height);
     callback(width, height);
   };
 

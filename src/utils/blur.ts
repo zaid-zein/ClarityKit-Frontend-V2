@@ -5,8 +5,8 @@ export const createDrawingImage = (stage: any, width: number, height: number) =>
   const layer = stage.children[0];
   // Create a new canvas with the black background and white drawing
   const backgroundCanvas = document.createElement('canvas');
-  backgroundCanvas.width = width;
-  backgroundCanvas.height = height;
+  backgroundCanvas.width = Math.round(stage.attrs.width);
+  backgroundCanvas.height = Math.round(stage.attrs.height);
   const ctx = backgroundCanvas.getContext('2d');
 
   if (!ctx) return '';
@@ -32,5 +32,22 @@ export const createDrawingImage = (stage: any, width: number, height: number) =>
     ctx.stroke();
   });
 
-  return backgroundCanvas.toDataURL();
+  // Create a new canvas with the target dimensions
+  const resizedCanvas = document.createElement('canvas');
+  resizedCanvas.width = width;
+  resizedCanvas.height = height;
+  const resizedCtx = resizedCanvas.getContext('2d');
+
+  if (!resizedCtx) return '';
+
+  // Calculate the scale factor to ensure accurate resizing
+  const scaleX = width / backgroundCanvas.width;
+  const scaleY = height / backgroundCanvas.height;
+
+  // Use scale factor to draw the original canvas content to the new canvas
+  resizedCtx.scale(scaleX, scaleY);
+  resizedCtx.drawImage(backgroundCanvas, 0, 0);
+
+  // Export the resized canvas as a DataURL
+  return resizedCanvas.toDataURL();
 };

@@ -9,7 +9,6 @@ const NavigationBlockerContext = createContext<[isBlocked: boolean, setBlocked: 
 ]);
 
 export function NavigationBlockerProvider({ children }: { children: React.ReactNode }) {
-  // [isBlocked, setBlocked]
   const state = useState(false);
   return <NavigationBlockerContext.Provider value={state}>{children}</NavigationBlockerContext.Provider>;
 }

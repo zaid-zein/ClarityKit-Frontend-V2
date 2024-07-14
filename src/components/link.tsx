@@ -4,7 +4,7 @@ import NextLink from 'next/link';
 import { useRouter } from 'next/navigation';
 import { startTransition } from 'react';
 
-import { useIsBlocked } from './navigation-block';
+import { useIsBlocked } from '@/components/navigation-block';
 
 /**
  * A custom Link component that wraps Next.js's next/link component.

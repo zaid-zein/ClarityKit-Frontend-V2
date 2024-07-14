@@ -28,6 +28,8 @@ import {
   Pen,
   Brush,
   Eraser,
+  CirclePlus,
+  CircleMinus,
   type LucideIcon,
 } from 'lucide-react';
 
@@ -61,4 +63,6 @@ export const Icons: Record<string, LucideIcon> = {
   draw: Brush,
   pen: Pen,
   eraser: Eraser,
+  plus: CirclePlus,
+  minus: CircleMinus,
 };
