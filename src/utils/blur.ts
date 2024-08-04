@@ -17,7 +17,9 @@ export const createDrawingImage = (stage: any, width: number, height: number) =>
 
   // Draw the lines in white
   layer.children.forEach((shape: any) => {
-    ctx.strokeStyle = 'white';
+    const operation = shape.attrs.globalCompositeOperation;
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.strokeStyle = operation === 'destination-out' ? 'black' : 'white';
     ctx.lineWidth = shape.strokeWidth();
     ctx.lineCap = shape.lineCap();
     ctx.lineJoin = shape.lineJoin();
@@ -30,6 +32,7 @@ export const createDrawingImage = (stage: any, width: number, height: number) =>
     }
 
     ctx.stroke();
+    ctx.closePath();
   });
 
   // Create a new canvas with the target dimensions

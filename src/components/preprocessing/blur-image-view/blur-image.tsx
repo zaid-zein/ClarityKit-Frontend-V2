@@ -6,6 +6,7 @@ import { BlurPlayground } from '@/components/preprocessing/blur-image-view/blur-
 import { SinglePreview } from '@/components/preprocessing/single-preview';
 import { Button } from '@/components/ui/button';
 import { useBlurImageProcessing } from '@/hooks/use-blur-image-processing';
+import { BlurProvider } from '@/providers/blur-provider';
 import * as preprocessingService from '@/services/preprocessing-service';
 import { cn } from '@/utils/cn';
 
@@ -35,4 +36,12 @@ const BlurImage = () => {
   );
 };
 
-export default BlurImage;
+const BlurWrapper = () => {
+  return (
+    <BlurProvider>
+      <BlurImage />
+    </BlurProvider>
+  );
+};
+
+export default BlurWrapper;

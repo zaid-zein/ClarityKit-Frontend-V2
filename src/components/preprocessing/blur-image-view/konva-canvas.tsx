@@ -126,7 +126,7 @@ export const KonvaCanvas = () => {
             <Line
               key={i}
               points={line.points}
-              stroke={line.tool === 'eraser' ? '#fff' : '#ffffff75'}
+              stroke={line.tool === 'eraser' ? '#000' : '#ffffff75'}
               strokeWidth={line.strokeWidth}
               tension={0.5}
               lineCap="round"
