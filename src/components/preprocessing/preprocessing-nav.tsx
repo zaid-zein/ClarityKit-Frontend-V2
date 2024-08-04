@@ -21,6 +21,7 @@ export const PreprocessingNav = () => {
     reset,
     cropperRef,
     updateMetadata,
+    isPending,
   } = usePreprocessing();
   const { confirmed, postprocessingImage, preprocessingImage } = stages[activeStage] || {};
   const isCropperEditorStage = [EDIT_IMAGE, FINAL_EDIT_IMAGE].includes(activeStage);
@@ -76,7 +77,7 @@ export const PreprocessingNav = () => {
         )}
 
         <Button
-          className={cn({ 'pointer-events-none opacity-50': activeStage === FINAL_EDIT_IMAGE })}
+          className={cn({ 'pointer-events-none opacity-50': activeStage === FINAL_EDIT_IMAGE || isPending })}
           variant="outline"
           onClick={() => skip()}
           title="Skip forward"
